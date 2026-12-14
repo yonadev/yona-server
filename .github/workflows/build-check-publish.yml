@@ -89,13 +89,23 @@ jobs:
         with:
           repository: yonadev/${{ env.HELM_REPO }}
           path: '${{ env.HELM_REPO }}'
+      - name: Generate Helm repo token
+        id: helm-app-token
+        if: ${{ !inputs.is-pr-build }}
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.HELM_APP_CLIENT_ID }}
+          private-key: ${{ secrets.HELM_APP_PRIVATE_KEY }}
+          owner: yonadev
+          repositories: ${{ env.HELM_REPO }}
+          permission-contents: write
       - name: Checkout Helm chart repo for normal build
         if: ${{ !inputs.is-pr-build }}
         uses: actions/checkout@v7
         with:
           repository: yonadev/${{ env.HELM_REPO }}
           path: '${{ env.HELM_REPO }}'
-          token: ${{ secrets.YONA_BUILD_GITHUB_PAT }}
+          token: ${{ steps.helm-app-token.outputs.token }}
       - name: Set environment
         working-directory: '${{ env.HELM_REPO }}'
         run: |
@@ -230,7 +240,7 @@ jobs:
           export GIT_COMMITTER_NAME=$GIT_AUTHOR_NAME
           export GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL
           git commit -am "Package for build ${{ inputs.build-id }}"
-          git push https://github.com/yonadev/$HELM_REPO.git master
+          git push https://x-access-token:${{ steps.helm-app-token.outputs.token }}@github.com/yonadev/$HELM_REPO.git master
           popd
       - name: Tag the build
         if: ${{ !inputs.is-pr-build }}
