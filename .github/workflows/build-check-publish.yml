@@ -96,7 +96,7 @@ jobs:
         if: ${{ !inputs.is-pr-build }}
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.HELM_APP_CLIENT_ID }}
+          client-id: ${{ secrets.HELM_APP_CLIENT_ID }}
           private-key: ${{ secrets.HELM_APP_PRIVATE_KEY }}
           owner: yonadev
           repositories: ${{ env.HELM_REPO }}
