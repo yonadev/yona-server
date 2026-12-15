@@ -12,7 +12,9 @@ on:
     secrets:
       SONAR_TOKEN:
         required: true
-      YONA_BUILD_GITHUB_PAT:
+      HELM_APP_CLIENT_ID:
+        required: false
+      HELM_APP_PRIVATE_KEY:
         required: false
       DOCKER_HUB_USER_NAME:
         required: false

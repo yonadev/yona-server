@@ -33,7 +33,8 @@ jobs:
       is-pr-build: false
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      YONA_BUILD_GITHUB_PAT: ${{ secrets.YONA_BUILD_GITHUB_PAT }}
+      HELM_APP_CLIENT_ID: ${{ secrets.HELM_APP_CLIENT_ID }}
+      HELM_APP_PRIVATE_KEY: ${{ secrets.HELM_APP_PRIVATE_KEY }}
       DOCKER_HUB_USER_NAME: ${{ secrets.DOCKER_HUB_USER_NAME }}
       DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}
       SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
